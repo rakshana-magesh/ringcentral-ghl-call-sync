@@ -1,4 +1,4 @@
-# RingCentral to GoHighLevel Call Sync
+# RingCentral to GHL CRM Call Sync
 
 An n8n workflow that reads RingCentral's scheduled call report, matches each outbound call to a GoHighLevel contact by phone number, and records the last-called date on the prospect's profile.
 
@@ -42,7 +42,8 @@ flowchart LR
 
 **Downstream in GoHighLevel (built as a GHL workflow, so not part of the n8n JSON):** when a contact's "Last Call Date" changes, the workflow checks the "Call 1" to "Call 5" fields in order, writes the call date into the first empty one, and updates a "number of calls" field. Once all five are filled, it only updates the count. The same approach was applied to 8x8 call data.
 
-![GHL call counter workflow](docs/ghl-call-counter.png)
+![GHL call counter workflow](docs/Image1.png)
+![GHL Contact Fields Updated](docs/Image2.png)
 
 ## Design decisions
 
@@ -54,22 +55,6 @@ flowchart LR
 ## Outcome
 
 Each prospect's profile shows when they were last called, and the call-count fields show how many attempts it took before closing, with no manual logging.
-
-**Impact:** [add your measured result here, for example calls synced per week or how many touches the average deal needed. Delete this line if you don't have a number.]
-
-## Setup
-
-1. Import `workflow.json` into n8n.
-2. Connect your Microsoft Outlook credential and set the RingCentral report sender address.
-3. Add your GoHighLevel token in an n8n credential, not in the node.
-4. Replace the location IDs and custom field IDs with your own.
-5. Update the caller names in the routing conditions to your own team.
-
-## Limitations and next steps
-
-- Matching depends on phone number format, so differences between the report and CRM can cause misses.
-- Unmatched calls are skipped silently. A log or alert would help.
-- Routing relies on caller names, which breaks when the team changes. Using a team lookup table would be more robust.
 
 ## Tech
 
